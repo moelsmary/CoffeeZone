@@ -2,14 +2,17 @@
 
 import { useState } from "react";
 import { COFFEE_BUNDLES, CoffeeBundle } from "@/data/bundlesData";
-import OrderModal, { OrderableItem } from "@/components/OrderModal";
 import { 
   Gift, CheckCircle2, ShoppingCart, Tag, ExternalLink, 
-  Sparkles, ShieldCheck, Star, ArrowDown 
+  ShieldCheck, Star 
 } from "lucide-react";
 
+interface BundlesSectionProps {
+  onOpenOrderProp?: (bundle: any) => void;
+}
+
 export default function BundlesSection() {
-  const [selectedBundle, setSelectedBundle] = useState<OrderableItem | null>(null);
+  const [selectedBundle, setSelectedBundle] = useState<any | null>(null);
   const [isOrderOpen, setIsOrderOpen] = useState(false);
 
   const handleOpenOrder = (bundle: CoffeeBundle) => {
@@ -30,16 +33,16 @@ export default function BundlesSection() {
   return (
     <section id="bundles" className="my-20 scroll-mt-20">
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-12">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-500 dark:text-amber-400 text-xs font-black uppercase tracking-wider mb-3">
-          <Gift className="w-4 h-4" />
-          <span>باقات ركن القهوة الشاملة (All-In-One Coffee Corner Bundles)</span>
+      <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 text-xs font-semibold uppercase tracking-wider mb-3">
+          <Gift className="w-3.5 h-3.5 text-amber-500" />
+          <span>باقات ركن القهوة الشاملة</span>
         </div>
-        <h2 className="text-2xl sm:text-4xl font-black text-stone-900 dark:text-white leading-tight">
-          جهّز كافيه منزلك بالكامل في باقة واحدة بأكبر توفير
+        <h2 className="text-2xl sm:text-3xl font-black text-stone-900 dark:text-white leading-tight">
+          كافيه منزلك المتكامل في باقة واحدة
         </h2>
-        <p className="text-stone-500 text-sm mt-2 leading-relaxed">
-          وفّر آلاف الجنيهات مقارنة بشراء كل قطعة منفردة. ماكينة القهوة + طقم الأكواب الفاخرة + أدوات الباريستا الأساسية في صندوق واحد مع كود خصم إضافي.
+        <p className="text-stone-500 text-xs sm:text-sm mt-1 leading-relaxed">
+          ماكينة القهوة + طقم الأكواب الفاخرة + أدوات الباريستا الأساسية مع كود خصم إضافي وضمان معتمد.
         </p>
       </div>
 
@@ -50,11 +53,11 @@ export default function BundlesSection() {
           return (
             <div
               key={bundle.id}
-              className="bg-white dark:bg-stone-900 border-2 border-stone-200 dark:border-stone-800 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group hover:border-amber-500/50"
+              className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
-                {/* Header Image with Overlays */}
-                <div className="relative h-64 overflow-hidden bg-stone-950">
+                {/* Header Image */}
+                <div className="relative h-60 overflow-hidden bg-stone-950">
                   <img
                     src={bundle.image}
                     alt={bundle.arabicTitle}
@@ -62,13 +65,13 @@ export default function BundlesSection() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent" />
 
-                  {/* Top Badges */}
-                  <div className="absolute top-4 right-4 flex flex-wrap gap-2">
-                    <span className="bg-amber-600 text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow-lg">
+                  {/* Clean Badges */}
+                  <div className="absolute top-4 right-4 flex items-center gap-2">
+                    <span className="bg-stone-900/90 backdrop-blur-md text-amber-400 border border-amber-500/20 font-bold text-xs px-3 py-1 rounded-lg">
                       {bundle.badge}
                     </span>
-                    <span className="bg-rose-600 text-white font-black text-xs px-3 py-1.5 rounded-full shadow-lg">
-                      وفرت {savings.toLocaleString()} ج.م
+                    <span className="bg-stone-900/90 backdrop-blur-md text-stone-200 border border-stone-700 font-bold text-xs px-2.5 py-1 rounded-lg">
+                      توفير {savings.toLocaleString()} ج.م
                     </span>
                   </div>
 
@@ -77,9 +80,9 @@ export default function BundlesSection() {
                     <div className="flex items-center gap-1 text-amber-400 font-bold text-xs mb-1">
                       <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                       <span>{bundle.rating}</span>
-                      <span className="text-stone-300 font-normal">({bundle.reviewsCount} تقييم)</span>
+                      <span className="text-stone-400 font-normal">({bundle.reviewsCount} تقييم)</span>
                     </div>
-                    <h3 className="text-xl font-black text-white leading-snug">
+                    <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">
                       {bundle.arabicTitle}
                     </h3>
                   </div>
@@ -88,77 +91,69 @@ export default function BundlesSection() {
                 {/* Bundle Details Body */}
                 <div className="p-6">
                   {/* Price & Savings */}
-                  <div className="flex items-baseline justify-between pb-4 mb-5 border-b border-stone-100 dark:border-stone-800">
+                  <div className="flex items-baseline justify-between pb-4 mb-4 border-b border-stone-100 dark:border-stone-800">
                     <div>
-                      <span className="text-xs text-stone-500 dark:text-stone-400 block mb-0.5">سعر الباقة المتكاملة:</span>
+                      <span className="text-xs text-stone-400 block mb-0.5">سعر الباقة الشاملة:</span>
                       <div className="flex items-baseline gap-2.5">
-                        <span className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400">
-                          {bundle.discountedPrice.toLocaleString()} ج.م
+                        <span className="text-2xl font-black text-stone-900 dark:text-white">
+                          {bundle.discountedPrice.toLocaleString()} <span className="text-xs font-semibold text-stone-500">ج.م</span>
                         </span>
-                        <span className="text-sm text-stone-400 line-through">
+                        <span className="text-xs text-stone-400 line-through">
                           {bundle.originalPrice.toLocaleString()} ج.م
                         </span>
                       </div>
                     </div>
-                    <span className="bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3 py-1.5 rounded-xl">
+                    <span className="bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-xs font-bold px-2.5 py-1 rounded-lg">
                       خصم {bundle.discountPercentage}%
                     </span>
                   </div>
 
-                  {/* What is Included Checklist */}
-                  <div className="mb-6">
-                    <h4 className="font-extrabold text-stone-900 dark:text-white text-xs mb-3 flex items-center gap-1.5">
-                      <Gift className="w-4 h-4 text-amber-600" />
-                      محتويات الصندوق المرفقة بالكامل:
+                  {/* Checklist */}
+                  <div className="mb-5">
+                    <h4 className="font-bold text-stone-900 dark:text-white text-xs mb-2.5 flex items-center gap-1.5">
+                      <Gift className="w-3.5 h-3.5 text-stone-400" />
+                      محتويات الصندوق المرفقة:
                     </h4>
-                    <div className="space-y-2 bg-stone-50 dark:bg-stone-800/40 p-4 rounded-2xl border border-stone-100 dark:border-stone-800">
+                    <div className="space-y-2 bg-stone-50 dark:bg-stone-800/40 p-3.5 rounded-2xl border border-stone-100 dark:border-stone-800">
                       {bundle.itemsIncluded.map((item, idx) => (
                         <div key={idx} className="flex items-start gap-2 text-xs text-stone-700 dark:text-stone-300">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-stone-400 shrink-0 mt-0.5" />
                           <span className="leading-relaxed">{item}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  {/* Best For Tag */}
-                  <p className="text-xs text-stone-500 dark:text-stone-400 italic mb-4">
+                  <p className="text-xs text-stone-500 italic mb-4">
                     💡 <strong>الأنسب لمن:</strong> {bundle.bestFor}
                   </p>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="p-6 pt-0 space-y-2.5">
+              <div className="p-6 pt-0 space-y-2">
                 <button
                   onClick={() => handleOpenOrder(bundle)}
-                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-amber-600 via-amber-600 to-amber-700 hover:from-amber-500 text-white font-extrabold py-3.5 px-4 rounded-2xl shadow-xl shadow-amber-900/20 text-sm transition-all"
+                  className="w-full flex items-center justify-center gap-2 bg-stone-900 hover:bg-black dark:bg-stone-100 dark:hover:bg-white text-white dark:text-stone-950 font-bold py-3 px-4 rounded-xl text-xs transition-all cursor-pointer shadow-sm"
                 >
                   <ShoppingCart className="w-4 h-4" />
-                  <span>طلب وحجز الباقة الشاملة بالسعر المخفض</span>
+                  <span>طلب وحجز الباقة بالخصم</span>
                 </button>
 
                 <a
                   href={`/api/redirect/${bundle.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-1.5 bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-300 font-semibold py-2.5 px-4 rounded-2xl text-xs transition-all"
+                  className="w-full flex items-center justify-center gap-1.5 bg-stone-100 hover:bg-stone-200 dark:bg-stone-800/80 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 font-semibold py-2.5 px-3 rounded-xl transition-all text-xs"
                 >
-                  <span>شحن وتوصيل فوري للباقة عبر المستودع الرسمي بالضمان</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-60" />
+                  <ExternalLink className="w-3.5 h-3.5 text-stone-400" />
+                  <span>تأكيد المواصفات والمخزون</span>
                 </a>
               </div>
             </div>
           );
         })}
       </div>
-
-      {/* Order Modal */}
-      <OrderModal
-        item={selectedBundle}
-        isOpen={isOrderOpen}
-        onClose={() => setIsOrderOpen(false)}
-      />
     </section>
   );
 }
