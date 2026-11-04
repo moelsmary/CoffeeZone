@@ -37,9 +37,6 @@ export default function Navbar() {
             <BookOpen className="w-3.5 h-3.5 text-stone-400" />
             <span>حاسبة الباريستا</span>
           </a>
-          <a href="#admin-crm" className="hover:text-stone-200 transition-colors text-stone-400 text-[11px] bg-stone-900 px-2.5 py-1 rounded-lg border border-stone-800">
-            لوحة الإدارة (CRM)
-          </a>
         </nav>
 
         {/* Action Button */}

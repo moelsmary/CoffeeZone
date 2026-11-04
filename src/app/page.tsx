@@ -12,7 +12,6 @@ import OrderModal, { OrderableItem } from "@/components/OrderModal";
 import BrewCalculator from "@/components/BrewCalculator";
 import BeanCard from "@/components/BeanCard";
 import BrewMethodCard from "@/components/BrewMethodCard";
-import AdminOrdersView from "@/components/AdminOrdersView";
 import { COFFEE_BEANS, BREWING_METHODS, CoffeeMachine } from "@/data/coffeeData";
 import { Gauge, ShieldCheck, GlassWater, Gift, Coffee, ArrowDown } from "lucide-react";
 
@@ -168,10 +167,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Section 7: Admin CRM for Captured Orders */}
-        <section id="admin-crm" className="my-20 scroll-mt-20">
-          <AdminOrdersView />
-        </section>
       </main>
 
       {/* Floating Smart Barista Chatbot */}
