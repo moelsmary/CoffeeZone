@@ -235,7 +235,7 @@ export const COFFEE_MACHINES: CoffeeMachine[] = [
     boxIncludes: ["ماكينة ديديكا", "بورتافلتر معدني", "باسكت فردي ومزدوج وباسكت كبسولات E.S.E", "مكياس وتامبر بلاستيكي", "سائل إزالة الترسبات"],
     couponCode: "DEDICA10",
     affiliateSearchQuery: "Delonghi Dedica EC685 espresso machine",
-    image: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1573521193826-58c7dc2e13e3?w=800&auto=format&fit=crop&q=80",
     badge: "الأكثر طلباً ومبيعاً للمنازل",
     bestFor: "المبتدئ وعاشق الإسبريسو واللاتيه في المساحات المدمجة"
   },
@@ -278,7 +278,7 @@ export const COFFEE_MACHINES: CoffeeMachine[] = [
     boxIncludes: ["ماكينة بريفيل باريستا إكسبريس", "بورتافلتر ستانلس 54 ملم", "4 سلات باسكت (مضغوط وغير مضغوط)", "تامبر معدني مغناطيسي مدمج", "إبريق حليب ستانلس ستيل مع مؤشر حرارة", "أدوات تنظيف وفلتر ماء"],
     couponCode: "BARISTA15",
     affiliateSearchQuery: "Breville Barista Express BES870",
-    image: "https://images.unsplash.com/photo-1534687941688-6a1ae159163f?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1565879381467-a5db3d97b757?w=800&auto=format&fit=crop&q=80",
     badge: "اختيار عشاق القهوة المختصة",
     bestFor: "عشاق القهوة المنزلية الراغبين في تجربة باريستا حقيقية متكاملة"
   },
@@ -321,7 +321,7 @@ export const COFFEE_MACHINES: CoffeeMachine[] = [
     boxIncludes: ["ماكينة فيليبس 3200", "نظام حليب LatteGo", "شريط فحص عسر الماء", "فلتر مياه AquaClean", "مكياس مسحوق القهوة", "أنبوب تشحيم للمجموعة"],
     couponCode: "PHILIPS10",
     affiliateSearchQuery: "Philips LatteGo 3200 EP3246",
-    image: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=800&auto=format&fit=crop&q=80",
     badge: "الأسهل والأسرع في الكابتشينو واللاتيه",
     bestFor: "العائلات ومحبي المشروبات بالحليب الذين يبحثون عن أقصى سرعة وتنظيف بدون تعقيد"
   },
@@ -364,7 +364,7 @@ export const COFFEE_MACHINES: CoffeeMachine[] = [
     boxIncludes: ["ماكينة جاجيا كلاسيك برو", "بورتافلتر تجاري نحاسي 58 ملم", "سلة سينجل ودبل وسلة مضغوطة", "تامبر بلاستيكي ومكياس", "دليل التشغيل والصيانة"],
     couponCode: "GAGGIA10",
     affiliateSearchQuery: "Gaggia Classic Pro espresso machine",
-    image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?w=800&auto=format&fit=crop&q=80",
     badge: "أسطورة الإسبريسو الإيطالي الأصيل",
     bestFor: "عشاق ومحبي الإسبريسو النقي الذين يريدون ماكينة قوية ومعدات كافيهات تجارية"
   },
@@ -407,7 +407,7 @@ export const COFFEE_MACHINES: CoffeeMachine[] = [
     boxIncludes: ["ماكينة ماجنيفيكا S", "مكياس بن مطحون", "سائل إزالة ترسبات من ديلونجي", "فرشاة تنظيف", "كتيب التعليمات"],
     couponCode: "MAGNIFICA10",
     affiliateSearchQuery: "Delonghi Magnifica S espresso machine",
-    image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1543257580-7269da773bf5?w=800&auto=format&fit=crop&q=80",
     badge: "الأكثر اعتمادية وعمراً طويلاً",
     bestFor: "من يريد فنجان إسبريسو وكابتشينو طازج مطحون فوراً كل صباح دون أي خطوات يدوية"
   },
@@ -450,7 +450,7 @@ export const COFFEE_MACHINES: CoffeeMachine[] = [
     boxIncludes: ["ماكينة باريستا تاتش", "بورتافلتر 54 ملم", "أداة Razor لضبط مستوى القهوة", "إبريق حليب ستانلس ستيل", "أقراص تنظيف وفلتر ماء"],
     couponCode: "TOUCH20",
     affiliateSearchQuery: "Breville Barista Touch BES880",
-    image: "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&auto=format&fit=crop&q=80",
     badge: "فخامة التكنولوجيا والشاشة الذكية",
     bestFor: "عشاق الرفاهية الذين يريدون أعلى جودة قهوة كافيهات بلمسة شاشة ملونة"
   },
@@ -493,7 +493,7 @@ export const COFFEE_MACHINES: CoffeeMachine[] = [
     boxIncludes: ["ماكينة روكيت أبارتمنتو", "بورتافلتر أحادي المخرج", "بورتافلتر ثنائي المخرج", "باسكت كفيف للتنظيف العكسي", "تامبر معدني أصلي من روكيت", "فرشاة تنظيف ودليل التشغيل"],
     couponCode: "ROCKETVIP",
     affiliateSearchQuery: "Rocket Appartamento espresso machine",
-    image: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=800&auto=format&fit=crop&q=80",
     badge: "النخبة والمقاهي المتخصصة",
     bestFor: "المحترف وخبير القهوة الذي يبحث عن تحفة إيطالية تدوم مدى الحياة"
   },
@@ -536,7 +536,7 @@ export const COFFEE_MACHINES: CoffeeMachine[] = [
     boxIncludes: ["ماكينة نسبريسو إنيسيا", "مجموعة كبسولات ترحيبية 14 كبسولة متنوعة مجاناً", "كتيب الإرشادات والضمان"],
     couponCode: "PODS10",
     affiliateSearchQuery: "Nespresso Inissia coffee machine",
-    image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1521302080334-4bebac2763a6?w=800&auto=format&fit=crop&q=80",
     badge: "الأكثر سرعة ومناسبة للمكاتب",
     bestFor: "المكاتب والموظفين ومن يريد قهوة سريعة بنكهة مضمونة في 30 ثانية"
   },
@@ -579,7 +579,7 @@ export const COFFEE_MACHINES: CoffeeMachine[] = [
     boxIncludes: ["بيكوبريسو", "بورتافلتر مكشوف 52 ملم", "تامبر معدني مخصص", "حلقة توزيع القهوة Funnel", "فرشاة تنظيف وحافظة صلبة فاخرة للسفر"],
     couponCode: "TRAVEL10",
     affiliateSearchQuery: "Wacaco Picopresso portable espresso",
-    image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=800&auto=format&fit=crop&q=80",
     badge: "الأفضل للسفر والمغامرات",
     bestFor: "عشاق التخييم والسفر والرحلات الذين لا يتنازلون عن إسبريسو كافيهات في أي مكان"
   },
@@ -622,7 +622,7 @@ export const COFFEE_MACHINES: CoffeeMachine[] = [
     boxIncludes: ["إبريق موكا بوت بياليتي إندكشن", "سلة البن", "جوان سيليكون احتياطي", "كتيب الاستخدام"],
     couponCode: "MOKA10",
     affiliateSearchQuery: "Bialetti Moka Induction espresso maker",
-    image: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=800&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1507914372368-b2b085b925a1?w=800&auto=format&fit=crop&q=80",
     badge: "الأصالة الإيطالية بأقل تكلفة",
     bestFor: "عشاق القهوة الإيطالية التقليدية الكثيفة بدون مصاريف وصيانة"
   }
