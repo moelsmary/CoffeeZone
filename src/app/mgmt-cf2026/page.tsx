@@ -2,7 +2,7 @@ import AdminOrdersView from "@/components/AdminOrdersView";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Management — CoffeeZone",
+  title: "Management — Coffee",
   robots: "noindex, nofollow", // لا يظهر في Google أبداً
 };
 

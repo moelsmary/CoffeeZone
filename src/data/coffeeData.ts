@@ -53,6 +53,7 @@ export interface CoffeeMachine {
   affiliateSearchQuery: string;
   amazonAffiliateTag?: string;
   image: string;
+  gallery?: string[];
   badge?: string;
   bestFor: string;
 }
@@ -203,9 +204,9 @@ export const COFFEE_MACHINES: CoffeeMachine[] = [
     brand: "De'Longhi",
     type: "نصف أوتوماتيك",
     priceCategory: "متوسط",
-    originalPrice: 12500,
-    discountedPrice: 9950,
-    discountPercentage: 20,
+    originalPrice: 11999,
+    discountedPrice: 8199,
+    discountPercentage: 32,
     rating: 4.7,
     reviewsCount: 14200,
     inStock: true,
@@ -235,8 +236,18 @@ export const COFFEE_MACHINES: CoffeeMachine[] = [
     boxIncludes: ["ماكينة ديديكا", "بورتافلتر معدني", "باسكت فردي ومزدوج وباسكت كبسولات E.S.E", "مكياس وتامبر بلاستيكي", "سائل إزالة الترسبات"],
     couponCode: "DEDICA10",
     affiliateSearchQuery: "Delonghi Dedica EC685 espresso machine",
-    image: "https://images.unsplash.com/photo-1573521193826-58c7dc2e13e3?w=800&auto=format&fit=crop&q=80",
-    badge: "الأكثر طلباً ومبيعاً للمنازل",
+    image: "/images/machines/delonghi-1.jpg",
+    gallery: [
+      "/images/machines/delonghi-1.jpg",
+      "/images/machines/delonghi-2.jpg",
+      "/images/machines/delonghi-3.jpg",
+      "/images/machines/delonghi-4.jpg",
+      "/images/machines/delonghi-5.jpg",
+      "/images/machines/delonghi-6.jpg",
+      "/images/machines/delonghi-7.jpg",
+      "/images/machines/delonghi-8.jpg"
+    ],
+    badge: "أقل سعر تنافسي في مصر - خصم 32%",
     bestFor: "المبتدئ وعاشق الإسبريسو واللاتيه في المساحات المدمجة"
   },
   {
@@ -407,7 +418,13 @@ export const COFFEE_MACHINES: CoffeeMachine[] = [
     boxIncludes: ["ماكينة ماجنيفيكا S", "مكياس بن مطحون", "سائل إزالة ترسبات من ديلونجي", "فرشاة تنظيف", "كتيب التعليمات"],
     couponCode: "MAGNIFICA10",
     affiliateSearchQuery: "Delonghi Magnifica S espresso machine",
-    image: "https://images.unsplash.com/photo-1543257580-7269da773bf5?w=800&auto=format&fit=crop&q=80",
+    image: "/images/machines/delonghi-2.jpg",
+    gallery: [
+      "/images/machines/delonghi-2.jpg",
+      "/images/machines/delonghi-3.jpg",
+      "/images/machines/delonghi-4.jpg",
+      "/images/machines/delonghi-5.jpg"
+    ],
     badge: "الأكثر اعتمادية وعمراً طويلاً",
     bestFor: "من يريد فنجان إسبريسو وكابتشينو طازج مطحون فوراً كل صباح دون أي خطوات يدوية"
   },

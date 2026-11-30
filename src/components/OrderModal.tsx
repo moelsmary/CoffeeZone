@@ -94,7 +94,7 @@ export default function OrderModal({ item, product, isOpen, onClose }: OrderModa
 
   const buildWhatsAppMsg = () => {
     const lines = [
-      `🛒 *طلب شراء جديد من متجر CoffeeZone (كافي زون)*`,
+      `🛒 *طلب شراء جديد من متجر Coffee (القهوة)*`,
       ``,
       `📋 كود تتبع الطلب: *${orderCode}*`,
       `👤 اسم العميل: ${customerName}`,

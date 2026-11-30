@@ -9,27 +9,28 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "CoffeeZone | كافي زون - استور ماكينات القهوة، أدوات الباريستا والأكواب الفاخرة",
-  description: "المتجر والوجهة الأولى لعشاق القهوة في مصر والشرق الأوسط: أفضل ماكينات القهوة والإسبريسو، بكجات ركن القهوة المنزلي، أكواب ومجات فاخرة، ومطاحن بأقوى عروض وتخفيضات مع ضمان معتمد.",
+  title: "Infinity Mall | إنفينيتي مول - مجلة النخبة: القهوة، الموضة، العناية، العطور والمكتبة",
+  description: "بوابة Infinity Mall الفاخرة لأسلوب الحياة والمعرفة: موسوعة القهوة المختصة وطرق التحضير، أسرار العناية بالبشرة، صيحات الأزياء الرجالية والنسائية، أفخم العطور العالمية ومكتبة الكتب والمراجع الرقمية.",
   keywords: [
-    "كافي زون",
-    "CoffeeZone",
-    "ماكينات قهوة",
-    "ماكينة اسبريسو",
-    "ديلونجي ديديكا",
-    "بريفيل باريستا",
-    "ركن القهوة المنزلي",
-    "أدوات باريستا",
-    "أكواب قهوة فاخرة",
-    "فناجين اسبريسو",
-    "مطحنة قهوة",
-    "V60",
-    "عروض ماكينات القهوة مصر",
-    "اسعار ماكينات القهوة"
+    "Infinity Mall",
+    "إنفينيتي مول",
+    "مجلة مول",
+    "القهوة المختصة",
+    "طرق تحضير القهوة",
+    "حبوب بن أرابيكا",
+    "العناية بالبشرة",
+    "مرطبات البشرة",
+    "الروتين الكوري",
+    "أزياء رجالي",
+    "أزياء نسائية",
+    "عطور نيش",
+    "عطور شرقية وفخمة",
+    "مكتبة كتب وتطوير ذات",
+    "ملخصات كتب"
   ],
   openGraph: {
-    title: "CoffeeZone | كافي زون - أفضل ماكينات القهوة وركن الباريستا",
-    description: "عروض حصرية على ماكينات الإسبريسو، بكجات ركن القهوة، والأكواب الفاخرة بأسعار تنافسية وضمان رسمي.",
+    title: "Infinity Mall | إنفينيتي مول - البوابة الفاخرة لأسلوب الحياة والمعرفة",
+    description: "مقالات حصرية وأدلة احترافية في عالم القهوة، الجمال، الأزياء، العطور، ومكتبة الكتب القيمة.",
     type: "website",
     locale: "ar_AR",
   },
@@ -43,22 +44,26 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} h-full scroll-smooth`}>
       <head>
-        {/* سكربت Google AdSense: قم باستبدال ca-pub-XXXXXXXXXXXXXXXX بالمعرف الخاص بك */}
-        {/* <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossOrigin="anonymous"></script> */}
+        {/* سكربت Google AdSense المعتمد */}
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER || "ca-pub-XXXXXXXXXXXXXXXX"}`}
+          crossOrigin="anonymous"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "name": "CoffeeZone | كافي زون",
-              "url": "https://coffeezone.vercel.app",
-              "description": "استور ماكينات القهوة وأدوات الباريستا والأكواب الفاخرة بأفضل الأسعار"
+              "name": "Infinity Mall | إنفينيتي مول",
+              "url": "https://infinity-mall.vercel.app",
+              "description": "مجلة وبوابة أسلوب الحياة الفاخر والمعرفة الشاملة"
             })
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans antialiased bg-stone-50 text-stone-900 selection:bg-amber-500 selection:text-white">
+      <body className="font-sans antialiased bg-stone-50 dark:bg-[#0a0908] text-stone-900 dark:text-stone-100 min-h-full flex flex-col selection:bg-amber-500 selection:text-stone-950">
         {children}
       </body>
     </html>

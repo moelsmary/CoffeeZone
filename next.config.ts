@@ -2,8 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   experimental: {
     agentUpgrade: "security",
   },
@@ -35,6 +33,10 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
+          },
+          {
+            key: "Content-Security-Policy",
+            value: "default-src 'self'; img-src 'self' https://images.unsplash.com data:; script-src 'self' https://api.instapay.com; frame-src 'self' https://api.instapay.com; object-src 'self'; frame-ancestors 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://api.instapay.com",
           },
         ],
       },

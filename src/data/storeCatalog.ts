@@ -55,7 +55,7 @@ export interface ProductItem {
   discountPercentage: number;
   rating: number;
   reviewsCount: number;
-  platform: "amazon" | "noon" | "shein";
+  platform: "amazon" | "noon" | "shein" | "btech" | "raya" | "carrefour";
   couponCode?: string;
   features: string[];
   image: string;
@@ -73,16 +73,16 @@ export const STORE_PRODUCTS: ProductItem[] = [
     category: "coffee",
     subCategory: "ماكينات إسبريسو",
     brand: "De'Longhi",
-    originalPrice: 13500,
-    discountedPrice: 10499,
-    discountPercentage: 22,
+    originalPrice: 11999,
+    discountedPrice: 8199,
+    discountPercentage: 32,
     rating: 4.8,
     reviewsCount: 1420,
     platform: "amazon",
     couponCode: "SAVE10",
     features: ["مضخة ضغط 15 بار إيطالية", "تسخين في 40 ثانية", "عصا تبخير لكابتشينو احترافي"],
-    image: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=800&auto=format&fit=crop&q=60",
-    badge: "الأكثر طلباً",
+    image: "/images/machines/delonghi-1.jpg",
+    badge: "أقل سعر تنافسي - 8,199 ج.م",
     searchQuery: "Delonghi Dedica EC685",
     inStock: true
   },
@@ -264,6 +264,96 @@ export const STORE_PRODUCTS: ProductItem[] = [
     badge: "تريند المناسبات",
     searchQuery: "modest pleated evening maxi dress",
     inStock: true
+  },
+
+  // ===================== ماكينات القهوة التنافسية =====================
+  {
+    id: "arzum-ar1010-noon",
+    title: "ماكينة أرزم AR1010 (قهوة تركية يدوية) - أرخص سعر",
+    titleEn: "Arzum AR1010 Turkish Coffee Maker",
+    category: "coffee",
+    subCategory: "ماكينات يدوية",
+    brand: "Arzum",
+    originalPrice: 299,
+    discountedPrice: 199,
+    discountPercentage: 33,
+    rating: 4.2,
+    reviewsCount: 124,
+    platform: "noon",
+    couponCode: "NOON10",
+    features: ["قابلة للتنقل", "تسخين سريع", "سعة 1 لتر"],
+    image: "/images/machines/noon-arzum-ar1010.jpg",
+    badge: "أرخص سعر",
+    searchQuery: "Arzum AR1010 Turkish Coffee Maker",
+    inStock: true,
+  },
+  {
+    id: "arzum-ar1014-btech",
+    title: "ماكينة أرزم AR1014 (قهوة تركية) - أقل سعر",
+    titleEn: "Arzum AR1014 Turkish Coffee Maker",
+    category: "coffee",
+    subCategory: "ماكينات يدوية",
+    brand: "Arzum",
+    originalPrice: 269,
+    discountedPrice: 219,
+    discountPercentage: 19,
+    rating: 4.3,
+    reviewsCount: 98,
+    platform: "btech",
+    couponCode: "BTECH5",
+    features: ["حجم مدمج", "مقبض مريح", "تصميم أنيق"],
+    image: "/images/machines/btech-arzum-ar1014.jpg",
+    badge: "أرخص سعر",
+    searchQuery: "Arzum AR1014 Turkish Coffee Maker",
+    inStock: true,
+  },
+  {
+    id: "delonghi-dedica-ec685-raya",
+    title: "ماكينة ديلونجي ديديكا EC685 - عرض رايا",
+    titleEn: "De'Longhi Dedica EC685 Espresso Machine",
+    category: "coffee",
+    subCategory: "ماكينات إسبريسو",
+    brand: "De'Longhi",
+    originalPrice: 11999,
+    discountedPrice: 8199,
+    discountPercentage: 32,
+    rating: 4.8,
+    reviewsCount: 1420,
+    platform: "raya",
+    couponCode: "RAYA15",
+    features: [
+      "مضخة ضغط 15 بار إيطالية",
+      "تسخين في 40 ثانية",
+      "عصا تبخير لكابتشينو احترافي",
+    ],
+    image: "/images/machines/raya-delonghi-dedica.jpg",
+    badge: "أقل سعر تنافسي - 8,199 ج.م",
+    searchQuery: "De'Longhi Dedica EC685 espresso",
+    inStock: true,
+  },
+  {
+    id: "blackdecker-cm4030b-carrefour",
+    title: "ماكينة بلاك+ديكر CM4030B - أرخص سعر في كارفور",
+    titleEn: "Black+Decker CM4030B Coffee Machine",
+    category: "coffee",
+    subCategory: "ماكينات قطار",
+    brand: "Black+Decker",
+    originalPrice: 300,
+    discountedPrice: 250,
+    discountPercentage: 17,
+    rating: 4.5,
+    reviewsCount: 86,
+    platform: "carrefour",
+    couponCode: "CARF15",
+    features: [
+      "تصميم كلاسيكي للقطار",
+      "سعة 1.5 لتر",
+      "تشغيل سهل بضغط زر واحد",
+    ],
+    image: "/images/machines/carrefour-blackdecker-cm4030b.jpg",
+    badge: "أرخص سعر",
+    searchQuery: "Black+Decker CM4030B coffee maker",
+    inStock: true,
   }
 ];
 
@@ -274,10 +364,15 @@ export function generateSmartProductAffiliateUrl(product: ProductItem): string {
     case "amazon":
       return `https://www.amazon.eg/s?k=${query}&tag=${STORE_SETTINGS.amazonTag}`;
     case "noon":
-      // في نون يدخل بالبحث ويتم تطبيق الكوبون
       return `https://www.noon.com/egypt-ar/search/?q=${query}&utm_source=affiliate&coupon=${STORE_SETTINGS.noonCoupon}`;
     case "shein":
       return `https://ar.shein.com/pdsearch/${query}?aff_id=smartdeals&coupon=${STORE_SETTINGS.sheinCoupon}`;
+    case "btech":
+      return `https://btech.com/ar/search?q=${query}&coupon=${product.couponCode || ""}`;
+    case "raya":
+      return `https://www.rayashop.com/ar/search?q=${query}&coupon=${product.couponCode || ""}`;
+    case "carrefour":
+      return `https://www.carrefouregypt.com/mafegy/ar/c/${query}`;
     default:
       return `https://www.amazon.eg/s?k=${query}&tag=${STORE_SETTINGS.amazonTag}`;
   }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { CoffeeMachine } from "@/data/coffeeData";
 import { 
   Star, Check, ShoppingCart, Tag, Eye, ArrowLeftRight, 
@@ -38,7 +39,11 @@ export default function MachineCard({
     <div className="bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1">
       <div>
         {/* Machine Image & Clean Minimal Badges */}
-        <div className="relative h-60 overflow-hidden bg-stone-100 dark:bg-stone-800">
+        <Link 
+          href={`/machines/${machine.id}`}
+          className="block relative h-60 overflow-hidden bg-stone-100 dark:bg-stone-800 cursor-pointer"
+          title={`اضغط لدخول صفحة ${machine.arabicName} ومعاينة الصور والأسعار`}
+        >
           <img
             src={machine.image}
             alt={machine.arabicName}
@@ -46,8 +51,16 @@ export default function MachineCard({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-transparent" />
 
+          {/* Hover overlay hint */}
+          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span className="bg-amber-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xl flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+              <Eye className="w-4 h-4" />
+              <span>دخول صفحة الماكينة وعرض الصور</span>
+            </span>
+          </div>
+
           {/* Clean Badges */}
-          <div className="absolute top-3 right-3 flex items-center gap-1.5">
+          <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
             {machine.badge && (
               <span className="bg-stone-900/90 backdrop-blur-md text-amber-400 border border-amber-500/20 text-[10px] font-bold px-2.5 py-1 rounded-lg shadow-sm">
                 {machine.badge}
@@ -59,7 +72,7 @@ export default function MachineCard({
           </div>
 
           {/* Brand Tag */}
-          <div className="absolute top-3 left-3">
+          <div className="absolute top-3 left-3 z-10">
             <span className="bg-white/90 dark:bg-stone-900/90 backdrop-blur-md text-stone-900 dark:text-stone-200 text-xs font-bold px-2.5 py-1 rounded-lg border border-stone-200 dark:border-stone-800">
               {machine.brand}
             </span>
@@ -67,8 +80,13 @@ export default function MachineCard({
 
           {/* Compare toggle button */}
           <button
-            onClick={() => onToggleCompare(machine)}
-            className={`absolute bottom-3 left-3 p-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all backdrop-blur-md ${
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onToggleCompare(machine);
+            }}
+            className={`absolute bottom-3 left-3 p-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all backdrop-blur-md z-10 ${
               isCompared
                 ? "bg-amber-600 text-white"
                 : "bg-stone-900/80 text-stone-300 hover:text-white hover:bg-stone-900"
@@ -79,12 +97,12 @@ export default function MachineCard({
           </button>
 
           {/* Title on image */}
-          <div className="absolute bottom-3 right-3 left-24 text-white">
-            <h3 className="text-sm sm:text-base font-extrabold line-clamp-1 drop-shadow-sm">
+          <div className="absolute bottom-3 right-3 left-24 text-white z-10">
+            <h3 className="text-sm sm:text-base font-extrabold line-clamp-1 drop-shadow-sm group-hover:text-amber-300 transition-colors">
               {machine.arabicName}
             </h3>
           </div>
-        </div>
+        </Link>
 
         {/* Content Body */}
         <div className="p-5">
@@ -163,13 +181,13 @@ export default function MachineCard({
           <span>حجز وشراء بالخصم</span>
         </button>
 
-        <button
-          onClick={() => onOpenDetails(machine)}
-          className="w-full flex items-center justify-center gap-1.5 bg-stone-100 hover:bg-stone-200 dark:bg-stone-800/80 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 font-semibold py-2.5 px-3 rounded-xl transition-all text-xs cursor-pointer"
+        <Link
+          href={`/machines/${machine.id}`}
+          className="w-full flex items-center justify-center gap-1.5 bg-amber-50 hover:bg-amber-100 dark:bg-stone-800 dark:hover:bg-stone-700/80 text-amber-900 dark:text-amber-300 font-bold py-2.5 px-3 rounded-xl transition-all text-xs border border-amber-200/80 dark:border-stone-700"
         >
-          <Eye className="w-3.5 h-3.5 text-stone-400" />
-          <span>المواصفات والتفاصيل</span>
-        </button>
+          <Eye className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+          <span>دخول صفحة الماكينة وعرض الصور</span>
+        </Link>
       </div>
     </div>
   );

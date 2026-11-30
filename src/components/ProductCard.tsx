@@ -25,13 +25,20 @@ export default function ProductCard({ product, onOpenOrderModal }: ProductCardPr
     amazon: { name: "أمازون", color: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
     noon: { name: "نون", color: "bg-yellow-500/10 text-yellow-600 border-yellow-500/20" },
     shein: { name: "شي إن", color: "bg-rose-500/10 text-rose-600 border-rose-500/20" },
-  }[product.platform];
+    btech: { name: "بي تك", color: "bg-blue-500/10 text-blue-600 border-blue-500/20" },
+    raya: { name: "راية", color: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
+    carrefour: { name: "كارفور", color: "bg-cyan-500/10 text-cyan-600 border-cyan-500/20" },
+  }[product.platform] || { name: "متجر معتمد", color: "bg-stone-500/10 text-stone-600 border-stone-500/20" };
 
   return (
     <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
       <div>
         {/* Product Image */}
-        <div className="relative h-60 overflow-hidden bg-stone-100 dark:bg-stone-800">
+        <div 
+          onClick={() => onOpenOrderModal(product)}
+          className="relative h-60 overflow-hidden bg-stone-100 dark:bg-stone-800 cursor-pointer"
+          title="اضغط لمعاينة وحجز المنتج"
+        >
           <img
             src={product.image}
             alt={product.title}
@@ -39,20 +46,28 @@ export default function ProductCard({ product, onOpenOrderModal }: ProductCardPr
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
 
+          {/* Hover overlay hint */}
+          <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+            <span className="bg-stone-900/90 text-amber-400 text-xs font-bold px-3 py-1.5 rounded-xl shadow-lg border border-amber-500/30 flex items-center gap-1.5 backdrop-blur-md">
+              <ShoppingCart className="w-4 h-4" />
+              <span>اضغط للحجز والشراء</span>
+            </span>
+          </div>
+
           {/* Discount Percentage Badge */}
-          <div className="absolute top-3 right-3 bg-rose-600 text-white text-xs font-black px-2.5 py-1 rounded-lg shadow-md">
+          <div className="absolute top-3 right-3 bg-rose-600 text-white text-xs font-black px-2.5 py-1 rounded-lg shadow-md z-10">
             خصم {product.discountPercentage}%
           </div>
 
           {/* Badge */}
           {product.badge && (
-            <div className="absolute top-3 left-3 bg-amber-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-md">
+            <div className="absolute top-3 left-3 bg-amber-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-md z-10">
               {product.badge}
             </div>
           )}
 
           {/* Official Partner Tag */}
-          <div className="absolute bottom-3 right-3">
+          <div className="absolute bottom-3 right-3 z-10">
             <span className="text-[11px] font-bold px-2.5 py-1 rounded-md border backdrop-blur-md bg-stone-900/85 text-amber-300 border-amber-500/30">
               مستودع رسمي معتمد
             </span>

@@ -22,8 +22,11 @@ export default function MachineDetailsModal({
   onOpenOrder,
 }: MachineDetailsModalProps) {
   const [copied, setCopied] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   if (!isOpen || !machine) return null;
+
+  const activeImage = selectedImage || machine.image;
 
   const handleCopyCoupon = () => {
     if (machine.couponCode) {
@@ -40,7 +43,10 @@ export default function MachineDetailsModal({
       <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative text-stone-900 dark:text-stone-100">
         {/* Close Button */}
         <button
-          onClick={onClose}
+          onClick={() => {
+            setSelectedImage(null);
+            onClose();
+          }}
           className="absolute top-4 left-4 z-20 p-2.5 rounded-full bg-stone-900/60 hover:bg-stone-900 text-white transition-colors backdrop-blur-sm"
         >
           <X className="w-5 h-5" />
@@ -49,14 +55,14 @@ export default function MachineDetailsModal({
         {/* Hero Header with Product Image */}
         <div className="relative h-64 sm:h-80 overflow-hidden bg-stone-950">
           <img
-            src={machine.image}
+            src={activeImage}
             alt={machine.arabicName}
-            className="w-full h-full object-cover opacity-90"
+            className="w-full h-full object-cover opacity-90 transition-all duration-300"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent" />
 
           {/* Badges */}
-          <div className="absolute top-4 right-4 flex flex-wrap gap-2">
+          <div className="absolute top-4 right-4 flex flex-wrap gap-2 z-10">
             <span className="bg-amber-600 text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow-lg">
               {machine.badge || "ماكينة ممتازة"}
             </span>
@@ -66,7 +72,7 @@ export default function MachineDetailsModal({
           </div>
 
           {/* Title & Brand Over Image */}
-          <div className="absolute bottom-5 right-5 left-5 text-white">
+          <div className="absolute bottom-5 right-5 left-5 text-white z-10">
             <div className="inline-block bg-white/20 backdrop-blur-md px-3 py-1 rounded-lg text-xs font-bold text-amber-300 mb-2">
               براند معتمد: {machine.brand}
             </div>
@@ -78,6 +84,32 @@ export default function MachineDetailsModal({
             </p>
           </div>
         </div>
+
+        {/* Gallery Thumbnails if available */}
+        {machine.gallery && machine.gallery.length > 0 && (
+          <div className="bg-stone-950 px-5 py-3 border-b border-stone-800">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs text-stone-300 font-bold flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                معرض صور الماكينة الحقيقية ({machine.gallery.length} صور متوفرة)
+              </span>
+              <span className="text-[10px] text-stone-400">اضغط على أي صورة لتكبيرها وعرضها</span>
+            </div>
+            <div className="flex items-center gap-2.5 overflow-x-auto pb-1.5 scrollbar-thin">
+              {machine.gallery.map((imgUrl, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setSelectedImage(imgUrl)}
+                  className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
+                    activeImage === imgUrl ? "border-amber-500 scale-105 shadow-lg ring-2 ring-amber-500/30" : "border-stone-800 opacity-60 hover:opacity-100 hover:border-stone-600"
+                  }`}
+                >
+                  <img src={imgUrl} alt={`صورة ${idx + 1}`} className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Modal Body Content */}
         <div className="p-5 sm:p-8 space-y-6">
