@@ -13,6 +13,9 @@ import {
   FASHION_ARTICLES,
   PERFUME_ARTICLES,
   BOOK_ITEMS,
+  TECH_ARTICLES,
+  HOME_ARTICLES,
+  WATCH_ARTICLES,
   ArticleItem,
 } from "@/data/hotelCatalog";
 import {
@@ -421,6 +424,87 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               {BOOK_ITEMS.map((book) => (
                 <ArticleCard key={book.id} article={book} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. قسم التكنولوجيا والأجهزة الذكية */}
+        <section id="tech-section" className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6 py-4">
+          <div className="bg-white dark:bg-[#1a1d24] rounded-2xl p-5 border border-stone-300/80 dark:border-stone-800 shadow-sm">
+            <div className="flex items-center justify-between mb-5 pb-3 border-b border-stone-200 dark:border-stone-800">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-600">
+                  <Cpu className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg sm:text-xl font-black">التكنولوجيا والأجهزة الذكية</h3>
+                  <p className="text-xs text-stone-500">خواتم التسبيح الذكية، شواحن Anker وUgreen، المتتبعات، وتجهيزات السيارة</p>
+                </div>
+              </div>
+              <a href="#tech-tile" className="text-xs text-cyan-600 dark:text-cyan-400 font-bold hover:underline flex items-center gap-1">
+                <span>أعلى الخانة</span>
+                <ArrowLeft className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {TECH_ARTICLES.map((article) => (
+                <ArticleCard key={article.id} article={article} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 7. قسم المنزل والديكور العصري */}
+        <section id="home-section" className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6 py-4">
+          <div className="bg-white dark:bg-[#1a1d24] rounded-2xl p-5 border border-stone-300/80 dark:border-stone-800 shadow-sm">
+            <div className="flex items-center justify-between mb-5 pb-3 border-b border-stone-200 dark:border-stone-800">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-600">
+                  <HomeIcon className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg sm:text-xl font-black">المنزل والديكور المعاصر</h3>
+                  <p className="text-xs text-stone-500">مزهريات البوهو، نافورة الفنغ شوي، ساعات 3D، وكراسي الاسترخاء والراتان</p>
+                </div>
+              </div>
+              <a href="#home-tile" className="text-xs text-amber-600 dark:text-amber-400 font-bold hover:underline flex items-center gap-1">
+                <span>أعلى الخانة</span>
+                <ArrowLeft className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {HOME_ARTICLES.map((article) => (
+                <ArticleCard key={article.id} article={article} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 8. قسم الساعات والمقتنيات */}
+        <section id="watches-section" className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6 py-4">
+          <div className="bg-white dark:bg-[#1a1d24] rounded-2xl p-5 border border-stone-300/80 dark:border-stone-800 shadow-sm">
+            <div className="flex items-center justify-between mb-5 pb-3 border-b border-stone-200 dark:border-stone-800">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-yellow-600">
+                  <Watch className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg sm:text-xl font-black">الساعات والمقتنيات الثمينة</h3>
+                  <p className="text-xs text-stone-500">ساعات ديزل وكاسيو وميني فوكس وسكماي العسكرية وأطقم الإكسسوارات</p>
+                </div>
+              </div>
+              <a href="#watches-tile" className="text-xs text-yellow-600 dark:text-yellow-400 font-bold hover:underline flex items-center gap-1">
+                <span>أعلى الخانة</span>
+                <ArrowLeft className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {WATCH_ARTICLES.map((article) => (
+                <ArticleCard key={article.id} article={article} />
               ))}
             </div>
           </div>
