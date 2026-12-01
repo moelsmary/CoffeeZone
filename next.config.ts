@@ -35,6 +35,10 @@ const nextConfig: NextConfig = {
             value: "camera=(), microphone=(), geolocation=()",
           },
           {
+            key: "X-Robots-Tag",
+            value: "index, follow",
+          },
+          {
             key: "Content-Security-Policy",
             value: "default-src 'self'; img-src 'self' https://images.unsplash.com data:; script-src 'self' https://api.instapay.com; frame-src 'self' https://api.instapay.com; object-src 'self'; frame-ancestors 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://api.instapay.com",
           },
