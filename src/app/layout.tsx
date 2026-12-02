@@ -44,10 +44,12 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} h-full scroll-smooth`}>
       <head>
+        {/* كود التحقق والمصادقة من Google AdSense */}
+        <meta name="google-adsense-account" content="ca-pub-1184408169934502" />
         {/* سكربت Google AdSense المعتمد */}
         <script
           async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER || "ca-pub-XXXXXXXXXXXXXXXX"}`}
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER || "ca-pub-1184408169934502"}`}
           crossOrigin="anonymous"
         />
         <script
